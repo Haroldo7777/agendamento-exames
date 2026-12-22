@@ -66,9 +66,11 @@ body{
 .wrap-wide{max-width:900px;margin:0 auto;padding:16px}
 h1{font-size:1.3rem;font-weight:700;text-align:center;margin-bottom:4px;color:var(--accent)}
 .subtitle{text-align:center;font-size:.82rem;color:var(--text2);margin-bottom:20px}
+.aviso-2dias{background:var(--warning-light);color:var(--warning);border:1px solid var(--warning);border-radius:var(--radius);padding:12px 16px;font-size:.85rem;line-height:1.45;margin-bottom:16px;display:flex;gap:8px;align-items:flex-start}
+.aviso-2dias strong{font-weight:700}
 .card{background:var(--surface);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);margin-bottom:16px}
 label{display:block;font-size:.82rem;font-weight:600;color:var(--text2);margin-bottom:4px;text-transform:uppercase;letter-spacing:.3px}
-input[type="text"],input[type="tel"],input[type="email"],input[type="password"],input[type="date"]{
+input[type="text"],input[type="tel"],input[type="email"],input[type="password"]{
   width:100%;padding:12px;border:1.5px solid var(--border);border-radius:8px;
   font-size:1rem;background:var(--surface2);color:var(--text);
   transition:border-color .2s;
@@ -130,6 +132,7 @@ tr:hover td{background:var(--surface2)}
 .badge{display:inline-block;padding:2px 8px;border-radius:12px;font-size:.72rem;font-weight:600}
 .badge-ok{background:var(--accent-light);color:var(--accent)}
 .badge-pend{background:var(--warning-light);color:var(--warning)}
+.badge-ag{background:#e8f0fe;color:#1b4f72}
 .search-bar{margin-bottom:12px}
 .search-bar input{padding:10px 12px;font-size:.88rem}
 .modal-bg{
@@ -147,21 +150,17 @@ tr:hover td{background:var(--surface2)}
 .day-section{margin-bottom:18px}
 .day-title{font-weight:700;font-size:.92rem;color:var(--accent);margin-bottom:6px;padding:6px 0;border-bottom:2px solid var(--accent-light)}
 .day-count{font-size:.78rem;color:var(--text2);font-weight:400}
-.info-local{margin-top:16px;display:flex;flex-direction:column;gap:12px;text-align:left;border-top:1px solid var(--border);padding-top:16px}
-.info-item{display:flex;gap:10px;align-items:flex-start;font-size:.9rem;color:var(--text);line-height:1.45}
-.info-ic{font-size:1.15rem;flex-shrink:0;line-height:1.3}
-.info-aviso{display:flex;gap:10px;align-items:flex-start;background:var(--warning-light);color:var(--warning);padding:11px 13px;border-radius:8px;font-size:.88rem;line-height:1.45;font-weight:500}
-.info-local a.btn{text-decoration:none}
-.aviso-topo{display:flex;gap:10px;align-items:flex-start;background:var(--warning-light);color:var(--warning);border:1px solid var(--warning);border-radius:var(--radius);padding:12px 14px;font-size:.86rem;line-height:1.45;margin-bottom:18px;font-weight:500;text-align:left}
 </style>
 </head>
 <body>
-<!-- ===== FORMULÁRIO PÚBLICO ===== -->
+
+
+<!-- ===== FORMUL&Aacute;RIO P&Uacute;BLICO ===== -->
 <div id="viewForm" class="wrap">
   <h1>Agendamento de Exames Ocupacionais</h1>
-  <p class="subtitle">DETRAN-RR &mdash; Proteção e Saúde do Servidor</p>
+  <p class="subtitle">DETRAN-RR &mdash; Prote&ccedil;&atilde;o e Sa&uacute;de do Servidor</p>
 
-  <div class="aviso-topo"><span class="info-ic">&#9888;&#65039;</span><div>Solicitamos que os agendamentos sejam feitos com pelo menos <strong>2 dias de antecedência</strong>. Isso garante tempo para a emissão da guia e agiliza o seu atendimento.</div></div>
+  <div class="aviso-2dias"><span>&#9888;&#65039;</span><span>Solicitamos que os agendamentos sejam feitos com pelo menos <strong>2 dias de anteced&ecirc;ncia</strong>. Isso garante tempo para a emiss&atilde;o da guia e agiliza o seu atendimento.</span></div>
 
   <div class="card" id="stepCpf">
     <div class="field">
@@ -176,16 +175,16 @@ tr:hover td{background:var(--surface2)}
     <div class="field"><label>Nome</label><input type="text" id="fNome" readonly></div>
     <div class="field"><label>Cargo</label><input type="text" id="fCargo" readonly></div>
     <div class="field"><label>Setor</label><input type="text" id="fSetor" readonly></div>
-    <div class="field"><label>Admissão</label><input type="text" id="fAdmissao" readonly></div>
+    <div class="field"><label>Admiss&atilde;o</label><input type="text" id="fAdmissao" readonly></div>
     <div class="field">
       <label>Telefone para contato</label>
       <input type="tel" id="fTelefone" placeholder="(00) 00000-0000" maxlength="15" inputmode="numeric">
     </div>
     <div class="field">
-      <label>Data de nascimento *</label>
-      <input type="date" id="fNascimento" required max="2025-12-31" min="1930-01-01">
+      <label>Data de Nascimento <span style="color:var(--danger)">*</span></label>
+      <input type="date" id="fNascimento">
     </div>
-    <label style="margin-top:8px">Escolha a data do exame</label>
+    <label style="margin-top:8px">Escolha a data do exame (todas as vagas pela manh&atilde;)</label>
     <div class="date-grid" id="dateGrid"></div>
     <button class="btn btn-primary" onclick="confirmar()" id="btnConfirm">Confirmar Agendamento</button>
     <div id="msgDados"></div>
@@ -194,29 +193,22 @@ tr:hover td{background:var(--surface2)}
 
   <div class="card hidden" id="stepOk">
     <div class="msg msg-ok" id="msgOk"></div>
-    <div class="info-local">
-      <div class="info-item"><span class="info-ic">&#128340;</span><div><strong>Horário de comparecimento</strong><br>Das <strong>07:30 às 11:00</strong> da manhã.</div></div>
-      <div class="info-item"><span class="info-ic">&#128205;</span><div><strong>Local do exame</strong><br>LifeClin Medicina e Segurança do Trabalho<br>R. Araújo Filho, 143 &ndash; Centro, Boa Vista &ndash; RR, 69301-090</div></div>
-      <a class="btn btn-outline" href="https://maps.app.goo.gl/BJwqdd1ohxFtUabr6" target="_blank" rel="noopener">Abrir no Google Maps</a>
-      <div class="info-aviso"><span class="info-ic">&#9888;&#65039;</span><div>Ao chegar no local, <strong>identifique-se como colaborador do DETRAN-RR</strong>.</div></div>
-    </div>
-    <button class="btn btn-primary" onclick="baixarComprovante()" style="margin-top:12px">&#11015;&#65039; Baixar comprovante</button>
-    <button class="btn btn-outline" onclick="novoAgendamento()" style="margin-top:8px">Novo Agendamento</button>
+    <button class="btn btn-outline" onclick="novoAgendamento()" style="margin-top:12px">Novo Agendamento</button>
   </div>
 
-  <div class="link-gestor"><a onclick="showLogin()">Área do Gestor</a></div>
+  <div class="link-gestor"><a onclick="showLogin()">&Aacute;rea do Gestor</a></div>
 </div>
 
 <!-- ===== LOGIN DO GESTOR ===== -->
 <div id="viewLogin" class="login-box hidden">
-  <h1>Área do Gestor</h1>
+  <h1>&Aacute;rea do Gestor</h1>
   <p class="subtitle">Acesso restrito</p>
   <div class="card">
     <div class="field"><label>E-mail</label><input type="email" id="loginEmail" autocomplete="email"></div>
     <div class="field"><label>Senha</label><input type="password" id="loginSenha" autocomplete="current-password"></div>
-    <button class="btn btn-primary" onclick="doLogin()" id="btnLogin">Entrar</button>
+    <button class="btn btn-primary" onclick="doLogin()">Entrar</button>
     <div id="msgLogin"></div>
-    <div style="margin-top:12px"><button class="btn btn-outline btn-sm" onclick="showForm()">Voltar ao Formulário</button></div>
+    <div style="margin-top:12px"><button class="btn btn-outline btn-sm" onclick="showForm()">Voltar ao Formul&aacute;rio</button></div>
   </div>
 </div>
 
@@ -226,12 +218,15 @@ tr:hover td{background:var(--surface2)}
     <h1 style="margin:0;text-align:left">Painel do Gestor</h1>
     <div><button class="btn btn-outline btn-sm" onclick="doLogout()">Sair</button></div>
   </div>
+
   <div class="stat-row" id="statsRow"></div>
+
   <div class="tabs">
     <div class="tab active" onclick="setAdminTab('agenda')" id="tabAgenda">Agenda por Data</div>
     <div class="tab" onclick="setAdminTab('agendamentos')" id="tabAgendamentos">Agendamentos</div>
     <div class="tab" onclick="setAdminTab('servidores')" id="tabServidores">Base de Servidores</div>
   </div>
+
   <div id="adminContent"></div>
 </div>
 
@@ -246,34 +241,49 @@ const SB_URL = 'https://lxucuxbvjbabsdilrbwp.supabase.co';
 const SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imx4dWN1eGJ2amJhYnNkaWxyYndwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODE4MTUxMTUsImV4cCI6MjA5NzM5MTExNX0.oJIonn-n61pIr6Fb0IVpkXiPqfEKq4v9kdHUJa0eRrs';
 const HEADERS = {'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY,'Content-Type':'application/json','Prefer':'return=representation'};
 
-const DATES=["15/10 (Qui)","16/10 (Sex)",
-"19/10 (Seg)","20/10 (Ter)","21/10 (Qua)","22/10 (Qui)","23/10 (Sex)",
-"26/10 (Seg)","27/10 (Ter)","28/10 (Qua)","29/10 (Qui)","30/10 (Sex)",
-"03/11 (Ter)","04/11 (Qua)","05/11 (Qui)","06/11 (Sex)",
-"09/11 (Seg)","10/11 (Ter)","11/11 (Qua)","12/11 (Qui)"];
+const DATES=["28/12 (Seg)","29/12 (Ter)","30/12 (Qua)",
+"04/01 (Seg)","05/01 (Ter)","06/01 (Qua)","07/01 (Qui)","08/01 (Sex)",
+"11/01 (Seg)","12/01 (Ter)","13/01 (Qua)","14/01 (Qui)","15/01 (Sex)",
+"18/01 (Seg)","19/01 (Ter)","20/01 (Qua)","21/01 (Qui)","22/01 (Sex)",
+"25/01 (Seg)","26/01 (Ter)","27/01 (Qua)","28/01 (Qui)","29/01 (Sex)"];
 
+// ---- Credenciais Gestor ----
+const _u=atob('aGFyb2xkby5tYXJyZWlybzEwQGdtYWlsLmNvbQ==');
+const _p=atob('SmVzdXMxMDAj');
+
+let LOGGED=false;
 let selectedDate='';
 let currentServidor=null;
 let adminTab='agenda';
-let lastAgendamento=null;
-let GTOKEN=null;
-let allAgendamentos=[];
-let allServidores=[];
 
 // ---- Helpers Supabase ----
-async function sbPost(table, data){
-  const h=Object.assign({},HEADERS,{'Prefer':'return=minimal'});
-  const r=await fetch(SB_URL+'/rest/v1/'+table,{method:'POST',headers:h,body:JSON.stringify(data)});
-  if(!r.ok){const t=await r.text();throw new Error(t);}
-  return true;
-}
-async function sbRpc(fn, params){
-  const r=await fetch(SB_URL+'/rest/v1/rpc/'+fn,{method:'POST',headers:HEADERS,body:JSON.stringify(params||{})});
+async function sbGet(table, query=''){
+  const r=await fetch(SB_URL+'/rest/v1/'+table+'?'+query,{headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY}});
   if(!r.ok) throw new Error(await r.text());
   return r.json();
 }
+async function sbPost(table, data){
+  const r=await fetch(SB_URL+'/rest/v1/'+table,{method:'POST',headers:HEADERS,body:JSON.stringify(data)});
+  if(!r.ok){const t=await r.text();throw new Error(t);}
+  return r.json();
+}
+async function sbPatch(table, id, data){
+  const r=await fetch(SB_URL+'/rest/v1/'+table+'?id=eq.'+id,{method:'PATCH',headers:HEADERS,body:JSON.stringify(data)});
+  if(!r.ok) throw new Error(await r.text());
+  return r.json();
+}
+async function sbDelete(table, id){
+  const r=await fetch(SB_URL+'/rest/v1/'+table+'?id=eq.'+id,{method:'DELETE',headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY}});
+  if(!r.ok) throw new Error(await r.text());
+}
+async function sbUpsert(table, data, onconflict){
+  const h=Object.assign({},HEADERS,{'Prefer':'resolution=merge-duplicates,return=representation'});
+  const r=await fetch(SB_URL+'/rest/v1/'+table+'?on_conflict='+onconflict,{method:'POST',headers:h,body:JSON.stringify(data)});
+  if(!r.ok){const t=await r.text();throw new Error(t);}
+  return r.json();
+}
 
-// ---- Máscaras ----
+// ---- Mascaras ----
 function maskCPF(v){return v.replace(/\D/g,'').replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d{1,2})$/,'$1-$2').slice(0,14)}
 function maskTel(v){return v.replace(/\D/g,'').replace(/(\d{2})(\d)/,'($1) $2').replace(/(\d{5})(\d)/,'$1-$2').slice(0,15)}
 function rawCPF(v){return v.replace(/\D/g,'')}
@@ -281,16 +291,26 @@ function rawCPF(v){return v.replace(/\D/g,'')}
 document.getElementById('cpfInput').addEventListener('input',function(){this.value=maskCPF(this.value)});
 document.getElementById('fTelefone').addEventListener('input',function(){this.value=maskTel(this.value)});
 
-// ---- Navegação ----
+// ---- Navegacao ----
 function showView(id){['viewForm','viewLogin','viewAdmin'].forEach(v=>document.getElementById(v).classList.add('hidden'));document.getElementById(id).classList.remove('hidden')}
 function showForm(){showView('viewForm');document.getElementById('stepCpf').classList.remove('hidden');document.getElementById('stepDados').classList.add('hidden');document.getElementById('stepOk').classList.add('hidden')}
 function showLogin(){showView('viewLogin')}
 function voltarCpf(){document.getElementById('stepCpf').classList.remove('hidden');document.getElementById('stepDados').classList.add('hidden');selectedDate='';currentServidor=null;clearMsg('msgDados')}
 
-// ---- Formulário público ----
+// ---- Formul\u00e1rio publico ----
+function parseDataExame(s){
+  var m=s.match(/(\d{2})\/(\d{2})/); if(!m) return null;
+  var dia=parseInt(m[1],10), mes=parseInt(m[2],10);
+  var ano=(mes===12)?2026:2027;
+  return new Date(ano, mes-1, dia);
+}
 function renderDates(){
-  const g=document.getElementById('dateGrid');
-  g.innerHTML=DATES.map(d=>`<div class="date-btn" onclick="pickDate(this,'${d}')">${d}</div>`).join('');
+  var hoje=new Date(); hoje.setHours(0,0,0,0);
+  var limite=new Date(hoje); limite.setDate(limite.getDate()+2);
+  var g=document.getElementById('dateGrid');
+  var disp=DATES.filter(function(d){var dt=parseDataExame(d); return dt && dt>=limite;});
+  if(disp.length===0){g.innerHTML='<div style="grid-column:1/-1;font-size:.85rem;color:var(--text2);padding:8px 0">Nenhuma data dispon\u00edvel no momento. Entre em contato: (95) 99151-1525</div>';return;}
+  g.innerHTML=disp.map(function(d){return '<div class="date-btn" onclick="pickDate(this,\''+(d)+'\')">'+(d)+'</div>';}).join('');
 }
 function pickDate(el,d){
   document.querySelectorAll('.date-btn').forEach(b=>b.classList.remove('sel'));
@@ -300,21 +320,26 @@ function showMsg(id,cls,txt){const e=document.getElementById(id);e.className='ms
 function clearMsg(id){const e=document.getElementById(id);if(e){e.style.display='none';e.textContent=''}}
 
 async function buscarCPF(){
-  clearMsg('msgCpf');
+  clearMsg('msgCpf');clearMsg('msgDados');
   const cpf=rawCPF(document.getElementById('cpfInput').value);
-  if(cpf.length!==11){showMsg('msgCpf','msg-err','CPF deve ter 11 dígitos.');return}
+  if(cpf.length!==11){showMsg('msgCpf','msg-err','CPF deve ter 11 d\u00edgitos.');return}
 
-  // Checar se já agendou
+  // Buscar na base de servidores
   try{
-    const jaAg=await sbRpc('cpf_ja_agendado',{p_cpf:cpf});
-    if(jaAg===true){showMsg('msgCpf','msg-err','JÁ CADASTRADO OU AGENDADO.');return}
-  }catch(e){showMsg('msgCpf','msg-err','Erro de conexão. Tente novamente.');return}
-
-  // Buscar na base
-  try{
-    const sv=await sbRpc('buscar_servidor',{p_cpf:cpf});
-    if(!sv || sv.length===0){showMsg('msgCpf','msg-err','CPF não encontrado na base de servidores.');return}
+    const sv=await sbGet('servidores_efetivos','cpf=eq.'+cpf);
+    if(sv.length===0){showMsg('msgCpf','msg-err','CPF n\u00e3o encontrado na base de servidores.');return}
     currentServidor=sv[0];
+    // Se j\u00e1 realizou o exame, bloquear novo agendamento
+    if(currentServidor.exame_realizado===true){
+      showMsg('msgCpf','msg-ok','EXAME REALIZADO. Obrigado! Em caso de d\u00favidas, entre em contato conosco: (95) 99151-1525');
+      return;
+    }
+    // Pendente: ver se j\u00e1 tinha agendamento (para reagendar)
+    let agPrev='';
+    try{
+      const ag=await sbGet('agendamentos_exames','cpf=eq.'+cpf+'&select=data_exame');
+      if(ag.length>0){agPrev=ag[0].data_exame;}
+    }catch(e){}
     document.getElementById('fNome').value=currentServidor.nome;
     document.getElementById('fCargo').value=currentServidor.cargo;
     document.getElementById('fSetor').value=currentServidor.setor;
@@ -325,41 +350,37 @@ async function buscarCPF(){
     renderDates();
     document.getElementById('stepCpf').classList.add('hidden');
     document.getElementById('stepDados').classList.remove('hidden');
-  }catch(e){showMsg('msgCpf','msg-err','Erro de conexão. Tente novamente.')}
+    if(agPrev){showMsg('msgDados','msg-warn','Voc\u00ea j\u00e1 tinha um agendamento em '+agPrev+'. Escolha uma nova data para reagendar.');}
+  }catch(e){showMsg('msgCpf','msg-err','Erro de conex\u00e3o. Tente novamente.')}
 }
 
 async function confirmar(){
   clearMsg('msgDados');
   const tel=document.getElementById('fTelefone').value;
-  const nascimento=document.getElementById('fNascimento').value;
-  if(rawCPF(tel).length<10){showMsg('msgDados','msg-err','Informe um telefone válido.');return}
-  if(!nascimento){showMsg('msgDados','msg-err','Informe a data de nascimento.');return}
+  if(rawCPF(tel).length<10){showMsg('msgDados','msg-err','Informe um telefone v\u00e1lido.');return}
+  const nasc=document.getElementById('fNascimento').value;
+  if(!nasc){showMsg('msgDados','msg-err','Informe a data de nascimento.');return}
   if(!selectedDate){showMsg('msgDados','msg-err','Selecione uma data.');return}
 
   const btn=document.getElementById('btnConfirm');
   btn.disabled=true;btn.innerHTML='<span class="spinner"></span> Salvando...';
 
   try{
-    await sbPost('agendamentos_exames',{
+    await sbUpsert('agendamentos_exames',{
       nome:currentServidor.nome,
       cpf:currentServidor.cpf,
       cargo:currentServidor.cargo,
       setor:currentServidor.setor,
       admissao:currentServidor.admissao,
       telefone:tel,
-      data_nascimento:nascimento,
-      data_exame:selectedDate
-    });
-    lastAgendamento={nome:currentServidor.nome,cpf:currentServidor.cpf,cargo:currentServidor.cargo,setor:currentServidor.setor,telefone:tel,data:selectedDate};
+      data_exame:selectedDate,
+      data_nascimento:nasc
+    },'cpf');
     document.getElementById('stepDados').classList.add('hidden');
     document.getElementById('stepOk').classList.remove('hidden');
     document.getElementById('msgOk').textContent='Agendamento confirmado para '+currentServidor.nome+' em '+selectedDate+'.';
   }catch(e){
-    if(e.message.includes('duplicate') || e.message.includes('unique')){
-      showMsg('msgDados','msg-err','JÁ CADASTRADO OU AGENDADO.');
-    } else {
-      showMsg('msgDados','msg-err','Erro ao salvar. Tente novamente.');
-    }
+    showMsg('msgDados','msg-err','Erro ao salvar. Tente novamente.');
   }
   btn.disabled=false;btn.innerHTML='Confirmar Agendamento';
 }
@@ -371,134 +392,52 @@ function novoAgendamento(){
   currentServidor=null;selectedDate='';
 }
 
-// ---- Comprovante (imagem PNG) ----
-function censorCPF(cpf){
-  const d=(cpf||'').replace(/\D/g,'');
-  if(d.length!==11) return cpf||'';
-  return d.slice(0,3)+'.***.***-'+d.slice(9);
-}
-function wrapText(ctx,text,x,y,maxW,lh){
-  const words=String(text).split(' ');let line='';
-  for(let i=0;i<words.length;i++){
-    const test=line+words[i]+' ';
-    if(ctx.measureText(test).width>maxW && line){ctx.fillText(line.trim(),x,y);line=words[i]+' ';y+=lh;}
-    else line=test;
-  }
-  ctx.fillText(line.trim(),x,y);return y;
-}
-function baixarComprovante(){
-  const a=lastAgendamento;
-  if(!a){alert('Nenhum agendamento para gerar comprovante.');return;}
-  const W=720,H=812,s=2;
-  const cv=document.createElement('canvas');cv.width=W*s;cv.height=H*s;
-  const ctx=cv.getContext('2d');ctx.scale(s,s);
-  // fundo
-  ctx.fillStyle='#ffffff';ctx.fillRect(0,0,W,H);
-  // header verde
-  const ac='#0d6e3e';
-  ctx.fillStyle=ac;ctx.fillRect(0,0,W,150);
-  ctx.fillStyle='#ffffff';ctx.textAlign='center';
-  ctx.font='700 34px Segoe UI, Arial, sans-serif';
-  ctx.fillText('COMPROVANTE DE AGENDAMENTO',W/2,72);
-  ctx.font='400 20px Segoe UI, Arial, sans-serif';
-  ctx.fillText('Exame Ocupacional — DETRAN-RR',W/2,108);
-  ctx.font='400 15px Segoe UI, Arial, sans-serif';
-  ctx.fillText('Proteção e Saúde do Servidor',W/2,134);
-  ctx.textAlign='left';
-  const mx=48;let y=210;
-  function campo(label,valor,big){
-    ctx.fillStyle='#888';ctx.font='600 14px Segoe UI, Arial, sans-serif';
-    ctx.fillText(String(label).toUpperCase(),mx,y);y+=(big?38:30);
-    ctx.fillStyle='#1a1a2e';ctx.font=(big?'700 30px':'500 22px')+' Segoe UI, Arial, sans-serif';
-    y=wrapText(ctx,valor,mx,y,W-2*mx,big?36:28);y+=34;
-  }
-  campo('Nome',a.nome);
-  campo('CPF',censorCPF(a.cpf));
-  if(a.cargo)campo('Cargo',a.cargo);
-  // destaque data
-  ctx.fillStyle='#e8f5ee';ctx.fillRect(mx-16,y-24,W-2*(mx-16),132);
-  ctx.fillStyle='#0d6e3e';
-  campo('Data do exame',a.data,true);
-  campo('Horário de comparecimento','07:30 às 11:00 da manhã');
-  ctx.fillStyle='#888';ctx.font='600 14px Segoe UI, Arial, sans-serif';ctx.fillText('LOCAL',mx,y);y+=30;
-  ctx.fillStyle='#1a1a2e';ctx.font='600 22px Segoe UI, Arial, sans-serif';
-  y=wrapText(ctx,'LifeClin Medicina e Segurança do Trabalho',mx,y,W-2*mx,28);y+=28;
-  ctx.fillStyle='#555';ctx.font='400 18px Segoe UI, Arial, sans-serif';
-  y=wrapText(ctx,'R. Araújo Filho, 143 – Centro, Boa Vista – RR, 69301-090',mx,y,W-2*mx,24);y+=34;
-  // aviso
-  ctx.fillStyle='#fef5e7';ctx.fillRect(mx-16,y-24,W-2*(mx-16),96);
-  ctx.fillStyle='#b9770e';ctx.font='600 17px Segoe UI, Arial, sans-serif';
-  wrapText(ctx,'⚠ Ao chegar no local, identifique-se como colaborador do DETRAN-RR.',mx,y+4,W-2*mx,26);
-  // rodape
-  ctx.fillStyle='#888';ctx.font='400 14px Segoe UI, Arial, sans-serif';ctx.textAlign='center';
-  ctx.fillText('Emitido em '+new Date().toLocaleDateString('pt-BR')+' — auditor.protecaorr.net',W/2,H-30);
-  // download
-  const url=cv.toDataURL('image/png');
-  const isIOS=/iPad|iPhone|iPod/.test(navigator.userAgent);
-  if(isIOS){
-    const w=window.open();
-    if(w){w.document.write('<title>Comprovante</title><body style="margin:0"><img src="'+url+'" style="width:100%"><p style="font-family:sans-serif;text-align:center;color:#555;padding:0 16px">Segure a imagem e toque em &ldquo;Salvar Imagem&rdquo; ou &ldquo;Adicionar &agrave; Fotos&rdquo;.</p></body>');}
-    else{location.href=url;}
-  } else {
-    const link=document.createElement('a');
-    link.href=url;link.download='comprovante-agendamento.png';
-    document.body.appendChild(link);link.click();document.body.removeChild(link);
-  }
-}
-
-// ---- Gestor: autenticação real (Supabase Auth) ----
-function gh(){return {'apikey':SB_KEY,'Authorization':'Bearer '+GTOKEN,'Content-Type':'application/json'};}
-async function gGet(table,query=''){const r=await fetch(SB_URL+'/rest/v1/'+table+'?'+query,{headers:gh()});if(!r.ok)throw new Error(await r.text());return r.json();}
-async function gPatch(table,id,data){const r=await fetch(SB_URL+'/rest/v1/'+table+'?id=eq.'+id,{method:'PATCH',headers:Object.assign({},gh(),{'Prefer':'return=minimal'}),body:JSON.stringify(data)});if(!r.ok)throw new Error(await r.text());}
-async function gDelete(table,id){const r=await fetch(SB_URL+'/rest/v1/'+table+'?id=eq.'+id,{method:'DELETE',headers:gh()});if(!r.ok)throw new Error(await r.text());}
-
-async function doLogin(){
+// ---- Login Gestor ----
+function doLogin(){
   clearMsg('msgLogin');
-  const email=document.getElementById('loginEmail').value.trim();
-  const senha=document.getElementById('loginSenha').value;
-  if(!email||!senha){showMsg('msgLogin','msg-err','Informe e-mail e senha.');return;}
-  const btn=document.getElementById('btnLogin');btn.disabled=true;btn.innerHTML='<span class="spinner"></span> Entrando...';
-  try{
-    const r=await fetch(SB_URL+'/auth/v1/token?grant_type=password',{method:'POST',headers:{'apikey':SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({email:email,password:senha})});
-    const j=await r.json().catch(()=>({}));
-    if(!r.ok || !j.access_token){showMsg('msgLogin','msg-err','E-mail ou senha incorretos.');return;}
-    GTOKEN=j.access_token;
-    document.getElementById('loginSenha').value='';
-    showView('viewAdmin');loadAdmin();
-  }catch(e){showMsg('msgLogin','msg-err','Erro de conexão. Tente novamente.');}
-  finally{btn.disabled=false;btn.innerHTML='Entrar';}
+  const e=document.getElementById('loginEmail').value.trim().toLowerCase();
+  const s=document.getElementById('loginSenha').value;
+  if(e===_u && s===_p){LOGGED=true;showView('viewAdmin');loadAdmin();}
+  else{showMsg('msgLogin','msg-err','E-mail ou senha incorretos.')}
 }
-function doLogout(){GTOKEN=null;showForm();document.getElementById('loginEmail').value='';document.getElementById('loginSenha').value='';}
+function doLogout(){LOGGED=false;showForm();document.getElementById('loginEmail').value='';document.getElementById('loginSenha').value=''}
 
-// ---- Painel ----
+// ---- Admin ----
 function setAdminTab(t){
   adminTab=t;
   document.querySelectorAll('.tab').forEach(el=>el.classList.remove('active'));
   document.getElementById('tab'+t.charAt(0).toUpperCase()+t.slice(1)).classList.add('active');
   renderAdmin();
 }
+
+let allAgendamentos=[];
+let allServidores=[];
+
 async function loadAdmin(){
   try{
-    allAgendamentos=await gGet('agendamentos_exames','order=data_exame.asc,nome.asc');
-    allServidores=await gGet('servidores_efetivos','order=nome.asc');
-  }catch(e){document.getElementById('adminContent').innerHTML='<div class="msg msg-err">Erro ao carregar dados. Faça login novamente.</div>';return;}
-  renderStats();renderAdmin();
+    allAgendamentos=await sbGet('agendamentos_exames','order=data_exame.asc,nome.asc');
+    allServidores=await sbGet('servidores_efetivos','order=nome.asc');
+  }catch(e){document.getElementById('adminContent').innerHTML='<div class="msg msg-err">Erro ao carregar dados.</div>';return}
+  renderStats();
+  renderAdmin();
 }
+
 function renderStats(){
   const total=allServidores.length;
-  const agendados=allAgendamentos.length;
-  const pendentes=total-agendados;
-  document.getElementById('statsRow').innerHTML=`
-    <div class="stat"><div class="n">${total}</div><div class="l">Servidores</div></div>
-    <div class="stat"><div class="n">${agendados}</div><div class="l">Agendados</div></div>
-    <div class="stat"><div class="n">${pendentes}</div><div class="l">Pendentes</div></div>
-    <div class="stat"><div class="n">${DATES.length}</div><div class="l">Datas</div></div>`;
+  const realizados=allServidores.filter(function(s){return s.exame_realizado;}).length;
+  const dateSet=new Set(DATES);
+  const agAtivos=new Set(allAgendamentos.filter(function(a){return dateSet.has(a.data_exame);}).map(function(a){return a.cpf;}));
+  const agendados=allServidores.filter(function(s){return !s.exame_realizado && agAtivos.has(s.cpf);}).length;
+  const pendentes=total-realizados-agendados;
+  document.getElementById('statsRow').innerHTML='    <div class="stat"><div class="n">'+(total)+'</div><div class="l">Servidores</div></div>    <div class="stat"><div class="n">'+(realizados)+'</div><div class="l">Realizados</div></div>    <div class="stat"><div class="n">'+(agendados)+'</div><div class="l">Agendados</div></div>    <div class="stat"><div class="n">'+(pendentes)+'</div><div class="l">Pendentes</div></div>  ';
 }
+
 function renderAdmin(){
   if(adminTab==='agenda') renderAgenda();
   else if(adminTab==='agendamentos') renderAgendamentos();
   else renderServidores();
 }
+
 function renderAgenda(){
   const byDate={};
   DATES.forEach(d=>byDate[d]=[]);
@@ -506,12 +445,11 @@ function renderAgenda(){
   let html='';
   DATES.forEach(d=>{
     const list=byDate[d]||[];
-    html+=`<div class="day-section"><div class="day-title">${d} <span class="day-count">(${list.length} agendado${list.length!==1?'s':''})</span></div>`;
+    html+='<div class="day-section"><div class="day-title">'+(d)+' <span class="day-count">('+(list.length)+' agendado'+(list.length!==1?'s':'')+')</span></div>';
     if(list.length){
       html+='<div class="tbl-wrap"><table><tr><th>Nome</th><th>Setor</th><th>Telefone</th><th></th></tr>';
       list.forEach(a=>{
-        html+=`<tr><td>${a.nome}</td><td style="font-size:.75rem">${a.setor}</td><td>${a.telefone}</td>
-        <td><button class="btn btn-outline btn-sm" onclick="editAgendamento(${a.id})">Editar</button></td></tr>`;
+        html+='<tr><td>'+(a.nome)+'</td><td style="font-size:.75rem">'+(a.setor)+'</td><td>'+(a.telefone)+'</td>        <td><button class="btn btn-outline btn-sm" onclick="editAgendamento('+(a.id)+')">Editar</button></td></tr>';
       });
       html+='</table></div>';
     } else {
@@ -521,82 +459,76 @@ function renderAgenda(){
   });
   document.getElementById('adminContent').innerHTML=html;
 }
+
 function renderAgendamentos(){
+  const dateSet=new Set(DATES);
   let html='<div class="search-bar"><input type="text" id="searchAg" placeholder="Buscar por nome ou CPF..." oninput="filterAgendamentos()"></div>';
   html+='<div class="tbl-wrap"><table><thead><tr><th>Nome</th><th>CPF</th><th>Cargo</th><th>Data</th><th>Telefone</th><th></th></tr></thead><tbody id="tbodyAg">';
-  allAgendamentos.forEach(a=>{
-    html+=`<tr><td>${a.nome}</td><td>${maskCPF(a.cpf)}</td><td style="font-size:.75rem">${a.cargo}</td><td>${a.data_exame}</td><td>${a.telefone}</td>
-    <td style="white-space:nowrap">
-      <button class="btn btn-outline btn-sm" onclick="editAgendamento(${a.id})">Editar</button>
-      <button class="btn btn-danger btn-sm" onclick="deleteAgendamento(${a.id},'${a.nome.replace(/'/g,"\\'")}')">Excluir</button>
-    </td></tr>`;
+  allAgendamentos.filter(function(a){return dateSet.has(a.data_exame);}).forEach(a=>{
+    html+='<tr><td>'+(a.nome)+'</td><td>'+(maskCPF(a.cpf))+'</td><td style="font-size:.75rem">'+(a.cargo)+'</td><td>'+(a.data_exame)+'</td><td>'+(a.telefone)+'</td>    <td style="white-space:nowrap">      <button class="btn btn-outline btn-sm" onclick="editAgendamento('+(a.id)+')">Editar</button>      <button class="btn btn-danger btn-sm" onclick="deleteAgendamento('+(a.id)+',\''+( a.nome.replace(/'/g,"\\'"))+'\')"   >Excluir</button>    </td></tr>';
   });
   html+='</tbody></table></div>';
   document.getElementById('adminContent').innerHTML=html;
 }
+
 function filterAgendamentos(){
   const q=document.getElementById('searchAg').value.toLowerCase();
   const rows=document.getElementById('tbodyAg').querySelectorAll('tr');
   rows.forEach(r=>{r.style.display=r.textContent.toLowerCase().includes(q)?'':'none'});
 }
+
 function renderServidores(){
-  const agCpfs=new Set(allAgendamentos.map(a=>a.cpf));
+  const dateSet=new Set(DATES);
+  const agAtivos=new Set(allAgendamentos.filter(function(a){return dateSet.has(a.data_exame);}).map(function(a){return a.cpf;}));
   let html='<div class="search-bar"><input type="text" id="searchSv" placeholder="Buscar por nome, CPF ou setor..." oninput="filterServidores()"></div>';
   html+='<div class="tbl-wrap"><table><thead><tr><th>Nome</th><th>CPF</th><th>Cargo</th><th>Setor</th><th>Status</th></tr></thead><tbody id="tbodySv">';
   allServidores.forEach(s=>{
-    const ok=agCpfs.has(s.cpf);
-    html+=`<tr><td>${s.nome}</td><td>${maskCPF(s.cpf)}</td><td style="font-size:.75rem">${s.cargo}</td><td style="font-size:.75rem">${s.setor}</td>
-    <td><span class="badge ${ok?'badge-ok':'badge-pend'}">${ok?'Agendado':'Pendente'}</span></td></tr>`;
+    var badge,txt;
+    if(s.exame_realizado){badge='badge-ok';txt='Realizado';}
+    else if(agAtivos.has(s.cpf)){badge='badge-ag';txt='Agendado';}
+    else {badge='badge-pend';txt='Pendente';}
+    html+='<tr><td>'+(s.nome)+'</td><td>'+(maskCPF(s.cpf))+'</td><td style="font-size:.75rem">'+(s.cargo)+'</td><td style="font-size:.75rem">'+(s.setor)+'</td>    <td><span class="badge '+badge+'">'+txt+'</span></td></tr>';
   });
   html+='</tbody></table></div>';
   document.getElementById('adminContent').innerHTML=html;
 }
+
 function filterServidores(){
   const q=document.getElementById('searchSv').value.toLowerCase();
   const rows=document.getElementById('tbodySv').querySelectorAll('tr');
   rows.forEach(r=>{r.style.display=r.textContent.toLowerCase().includes(q)?'':'none'});
 }
+
+// ---- Modal Editar / Excluir ----
 function editAgendamento(id){
   const a=allAgendamentos.find(x=>x.id===id);if(!a)return;
-  let opts=DATES.map(d=>`<option value="${d}" ${d===a.data_exame?'selected':''}>${d}</option>`).join('');
-  document.getElementById('modalBox').innerHTML=`
-    <h3>Editar Agendamento</h3>
-    <div class="field"><label>Nome</label><input type="text" value="${a.nome}" readonly></div>
-    <div class="field"><label>Telefone</label><input type="tel" id="editTel" value="${a.telefone}" maxlength="15"></div>
-    <div class="field"><label>Data do Exame</label><select id="editDate" style="width:100%;padding:10px;border:1.5px solid var(--border);border-radius:8px;font-size:.95rem;background:var(--surface2);color:var(--text)">${opts}</select></div>
-    <div id="msgEdit"></div>
-    <div class="modal-actions">
-      <button class="btn btn-outline" onclick="closeModal()">Cancelar</button>
-      <button class="btn btn-primary" onclick="saveEdit(${id})">Salvar</button>
-    </div>`;
+  let opts=DATES.map(d=>'<option value="'+(d)+'" '+(d===a.data_exame?'selected':'')+'>'+(d)+'</option>').join('');
+  document.getElementById('modalBox').innerHTML='    <h3>Editar Agendamento</h3>    <div class="field"><label>Nome</label><input type="text" value="'+(a.nome)+'" readonly></div>    <div class="field"><label>Telefone</label><input type="tel" id="editTel" value="'+(a.telefone)+'" maxlength="15"></div>    <div class="field"><label>Data do Exame</label><select id="editDate" style="width:100%;padding:10px;border:1.5px solid var(--border);border-radius:8px;font-size:.95rem;background:var(--surface2);color:var(--text)">'+(opts)+'</select></div>    <div id="msgEdit"></div>    <div class="modal-actions">      <button class="btn btn-outline" onclick="closeModal()">Cancelar</button>      <button class="btn btn-primary" onclick="saveEdit('+(id)+')">Salvar</button>    </div>';
   document.getElementById('editTel').addEventListener('input',function(){this.value=maskTel(this.value)});
   document.getElementById('modalBg').classList.remove('hidden');
 }
+
 async function saveEdit(id){
   const tel=document.getElementById('editTel').value;
   const dt=document.getElementById('editDate').value;
   try{
-    await gPatch('agendamentos_exames',id,{telefone:tel,data_exame:dt});
+    await sbPatch('agendamentos_exames',id,{telefone:tel,data_exame:dt});
     closeModal();await loadAdmin();
   }catch(e){showMsg('msgEdit','msg-err','Erro ao salvar.')}
 }
+
 function deleteAgendamento(id,nome){
-  document.getElementById('modalBox').innerHTML=`
-    <h3>Excluir Agendamento</h3>
-    <p style="margin-bottom:12px;font-size:.9rem">Confirma a exclusão do agendamento de <strong>${nome}</strong>?</p>
-    <div id="msgDel"></div>
-    <div class="modal-actions">
-      <button class="btn btn-outline" onclick="closeModal()">Cancelar</button>
-      <button class="btn btn-danger" onclick="confirmDelete(${id})">Excluir</button>
-    </div>`;
+  document.getElementById('modalBox').innerHTML='    <h3>Excluir Agendamento</h3>    <p style="margin-bottom:12px;font-size:.9rem">Confirma a exclus\u00e3o do agendamento de <strong>'+(nome)+'</strong>?</p>    <div id="msgDel"></div>    <div class="modal-actions">      <button class="btn btn-outline" onclick="closeModal()">Cancelar</button>      <button class="btn btn-danger" onclick="confirmDelete('+(id)+')">Excluir</button>    </div>';
   document.getElementById('modalBg').classList.remove('hidden');
 }
+
 async function confirmDelete(id){
   try{
-    await gDelete('agendamentos_exames',id);
+    await sbDelete('agendamentos_exames',id);
     closeModal();await loadAdmin();
   }catch(e){showMsg('msgDel','msg-err','Erro ao excluir.')}
 }
+
 function closeModal(ev){
   if(ev && ev.target!==document.getElementById('modalBg'))return;
   document.getElementById('modalBg').classList.add('hidden');
@@ -605,5 +537,6 @@ function closeModal(ev){
 // ---- Init ----
 renderDates();
 </script>
+
 </body>
 </html>
